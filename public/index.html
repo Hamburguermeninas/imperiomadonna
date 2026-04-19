@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👑 Império Madonna — Intelligence Hub</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --card: #1A1A1A;
+    --card2: #222222;
+    --border: #2A2A2A;
+    --text: #F0F0F0;
+    --muted: #888;
+    --red: #E53E3E;
+    --green: #38A169;
+    --blue: #4299E1;
+    --purple: #805AD5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0A0A0A 0%, #1a0a00 50%, #0A0A0A 100%);
+    border-bottom: 1px solid var(--gold);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 30px rgba(201,168,76,0.15);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-crown {
+    font-size: 32px;
+    filter: drop-shadow(0 0 10px rgba(201,168,76,0.8));
+  }
+
+  .logo-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .logo-text span {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .date-badge {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 73px);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--dark);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sidebar-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 12px 6px;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--text);
+    padding: 11px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+
+  .nav-btn:hover { background: var(--card); color: var(--gold-light); }
+  .nav-btn.active { background: rgba(201,168,76,0.12); color: var(--gold); border-left: 2px solid var(--gold); }
+  .nav-btn .icon { font-size: 18px; width: 22px; text-align: center; }
+
+  .sidebar-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 0;
+  }
+
+  .quick-tags {
+    padding: 12px;
+  }
+
+  .quick-tags p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: var(--muted);
+    cursor: pointer;
+    margin: 3px 2px;
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    padding: 28px 32px;
+    overflow-y: auto;
+  }
+
+  /* ── TABS ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── SEARCH BAR ── */
+  .search-hero {
+    background: linear-gradient(135deg, var(--card) 0%, #1a1200 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .search-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .search-hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+
+  .search-hero p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .search-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .search-input {
+    flex: 1;
+    background: var(--black);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus { border-color: var(--gold); }
+  .search-input::placeholder { color: var(--muted); }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    color: var(--black);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-gold:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-gold:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .preset-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .preset-btn {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .preset-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+
+  .info-card .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .card-source {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .source-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .source-icon.twitter { background: #1da1f2; }
+  .source-icon.instagram { background: linear-gradient(135deg, #f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+  .source-icon.tiktok { background: #000; border: 1px solid #69C9D0; }
+  .source-icon.blog { background: #4a4a4a; }
+  .source-icon.news { background: #c0392b; }
+  .source-icon.threads { background: #000; border: 1px solid #333; }
+
+  .card-time {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .info-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  .info-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .card-tag {
+    background: var(--card2);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .card-tag.hot { color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+
+  /* ── FULL WIDTH RESULT ── */
+  .result-full {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+
+  .result-full h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .result-content {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #d0d0d0;
+    white-space: pre-wrap;
+  }
+
+  /* ── LOADING ── */
+  .loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    gap: 20px;
+  }
+
+  .spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading p {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ── EMPTY ── */
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+  }
+
+  .empty .crown { font-size: 48px; margin-bottom: 16px; opacity: 0.4; }
+  .empty h3 { font-size: 16px; margin-bottom: 8px; }
+  .empty p { font-size: 13px; }
+
+  /* ── DAILY BRIEF ── */
+  .brief-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .brief-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold-light);
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .cat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cat-card:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .cat-card .cat-icon { font-size: 28px; }
+  .cat-card h3 { font-size: 14px; font-weight: 600; }
+  .cat-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ── SOCIAL MONITOR ── */
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .social-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .social-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+  .social-card .s-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .social-card .s-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .social-card h3 { font-size: 14px; font-weight: 600; }
+  .social-card p { font-size: 12px; color: var(--muted); }
+
+  .s-btn {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    padding: 8px 14px;
+    color: var(--gold);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+    margin-top: 14px;
+    transition: all 0.2s;
+  }
+
+  .s-btn:hover { background: rgba(201,168,76,0.2); }
+
+  /* ── CONTENT IDEAS ── */
+  .ideas-grid {
+    display: grid;
+    gap: 14px;
+  }
+
+  .idea-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .idea-card:hover { border-color: var(--gold); }
+
+  .idea-num {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--black);
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .idea-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .idea-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ── ALERT ── */
+  .alert {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+    margin-left: 12px;
+  }
+
+  /* ── COPY BTN ── */
+  .copy-btn {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    color: var(--muted);
+    font-size: 11px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+    margin-top: 14px;
+  }
+
+  .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .content { padding: 20px 16px; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-crown">👑</span>
+    <div class="logo-text">
+      <h1>Império Madonna</h1>
+      <span>Intelligence Hub · Social Media Dashboard</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="date-badge">
+      <span class="live-dot"></span>
+      <span id="currentDate"></span>
+    </div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-label">Menu</div>
+
+    <button class="nav-btn active" onclick="showSection('busca')" id="nav-busca">
+      <span class="icon">🔍</span> Busca Inteligente
+    </button>
+
+    <button class="nav-btn" onclick="showSection('daily')" id="nav-daily">
+      <span class="icon">☀️</span> Brief Diário
+    </button>
+
+    <button class="nav-btn" onclick="showSection('social')" id="nav-social">
+      <span class="icon">📱</span> Monitor Social
+    </button>
+
+    <button class="nav-btn" onclick="showSection('ideias')" id="nav-ideias">
+      <span class="icon">💡</span> Ideias de Conteúdo
+    </button>
+
+    <button class="nav-btn" onclick="showSection('analise')" id="nav-analise">
+      <span class="icon">📊</span> Análise de Tendências
+    </button>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="quick-tags">
+      <p>Tópicos Rápidos</p>
+      <span class="tag" onclick="quickSearch('Madonna tour 2025')">🎤 Tour</span>
+      <span class="tag" onclick="quickSearch('Madonna nova música lançamento')">🎵 Música</span>
+      <span class="tag" onclick="quickSearch('Madonna looks fashion')">👗 Fashion</span>
+      <span class="tag" onclick="quickSearch('Madonna polêmica declaração')">🔥 Polêmica</span>
+      <span class="tag" onclick="quickSearch('Madonna família filhos')">👨‍👩‍👧 Família</span>
+      <span class="tag" onclick="quickSearch('Madonna aniversário')">🎂 Aniversário</span>
+      <span class="tag" onclick="quickSearch('Madonna Brasil')">🇧🇷 Brasil</span>
+      <span class="tag" onclick="quickSearch('Madonna documentário série')">🎬 Filme</span>
+      <span class="tag" onclick="quickSearch('Madonna Billboard charts')">📈 Charts</span>
+      <span class="tag" onclick="quickSearch('Madonna Instagram post')">📸 Posts</span>
+    </div>
+  </nav>
+
+  <!-- CONTENT AREA -->
+  <main class="content">
+
+    <!-- ── BUSCA ── -->
+    <section class="section active" id="section-busca">
+
+      <div class="search-hero">
+        <h2>🔍 Busca Inteligente com IA</h2>
+        <p>Pesquise qualquer informação sobre Madonna — notícias, redes sociais, blogs nacionais e internacionais.</p>
+        <div class="search-row">
+          <input type="text" class="search-input" id="searchInput"
+            placeholder="Ex: Madonna novo álbum 2025, Madonna polêmica Twitter..."
+            onkeydown="if(event.key==='Enter') runSearch()">
+          <button class="btn-gold" onclick="runSearch()" id="searchBtn">🔍 Pesquisar</button>
+        </div>
+        <div class="preset-btns">
+          <button class="preset-btn" onclick="quickSearch('Madonna noticias hoje')">📰 Notícias Hoje</button>
+          <button class="preset-btn" onclick="quickSearch('Madonna trending Twitter Instagram')">🔥 Trending Agora</button>
+          <button class="preset-btn" onclick="quickSearch('Madonna fãs reação')">💬 Fãs Reagindo</button>
+          <button class="preset-btn" onclick="quickSearch('Madonna internacional news latest')">🌍 Internacional</button>
+          <button class="preset-btn" onclick="quickSearch('Madonna Brasil notícias')">🇧🇷 Nacional</button>
+          <button class="preset-btn" onclick="quickSearch('Madonna música streaming Spotify')">🎵 Streaming</button>
+        </div>
+      </div>
+
+      <div id="searchResults">
+        <div class="empty">
+          <div class="crown">👑</div>
+          <h3>Pronto para buscar</h3>
+          <p>Use a barra acima ou os atalhos rápidos para pesquisar sobre Madonna.<br>A IA vai varrer blogs, redes sociais e portais nacionais e internacionais.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── DAILY BRIEF ── -->
+    <section class="section" id="section-daily">
+      <div class="brief-header">
+        <h2>☀️ Brief Diário — Madonna</h2>
+        <button class="btn-gold" onclick="generateDailyBrief()" id="briefBtn">✨ Gerar Brief Hoje</button>
+      </div>
+
+      <div class="alert">
+        👑 O Brief Diário compila automaticamente: notícias, posts virais, reações de fãs, charts e tópicos em alta — tudo sobre Madonna nas últimas 24h.
+      </div>
+
+      <div id="dailyResult">
+        <div class="categories-grid">
+          <div class="cat-card" onclick="runCategorySearch('Madonna notícias últimas 24 horas breaking news')">
+            <div class="cat-icon">📰</div>
+            <h3>Notícias</h3>
+            <p>Portais internacionais: Billboard, Rolling Stone, NME, The Guardian, People</p>
+          </div>
+          <div class="cat-card" onclick="runCategorySearch('Madonna Twitter trending viral posts today')">
+            <div class="cat-icon">🐦</div>
+            <h3>Twitter / X</h3>
+            <p>O que está sendo comentado agora pelos fãs e pela mídia no X</p>
+          </div>
+          <div class="cat-card" onclick="runCategorySearch('Madonna Instagram posts comentários engajamento')">
+            <div class="cat-icon">📸</div>
+            <h3>Instagram</h3>
+            <p>Últimos posts, stories virais e reação dos fãs no Instagram</p>
+          </div>
+          <div class="cat-card" onclick="runCategorySearch('Madonna TikTok viral vídeo tendência')">
+            <div class="cat-icon">🎵</div>
+            <h3>TikTok</h3>
+            <p>Vídeos virais, trends e sons da Madonna no TikTok</p>
+          </div>
+          <div class="cat-card" onclick="runCategorySearch('Madonna Brasil fãs notícias nacionais')">
+            <div class="cat-icon">🇧🇷</div>
+            <h3>Brasil</h3>
+            <p>O que o Brasil está falando sobre Madonna — portais e fãs</p>
+          </div>
+          <div class="cat-card" onclick="runCategorySearch('Madonna music charts Billboard Spotify streams')">
+            <div class="cat-icon">📈</div>
+            <h3>Charts & Streams</h3>
+            <p>Posição nas paradas, números do Spotify, Apple Music e YouTube</p>
+          </div>
+          <div class="cat-card" onclick="runCategorySearch('Madonna fashion outfit look style')">
+            <div class="cat-icon">👗</div>
+            <h3>Moda & Estilo</h3>
+            <p>Looks, colaborações de moda e repercussão na imprensa fashion</p>
+          </div>
+          <div class="cat-card" onclick="runCategorySearch('Madonna upcoming events concerts announcements 2025 2026')">
+            <div class="cat-icon">🎤</div>
+            <h3>Agenda & Eventos</h3>
+            <p>Shows, eventos, aparições e anúncios futuros</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SOCIAL MONITOR ── -->
+    <section class="section" id="section-social">
+      <h2 class="section-title">📱 Monitor de Redes Sociais</h2>
+
+      <div class="social-grid">
+        <div class="social-card">
+          <div class="s-header">
+            <div class="s-icon" style="background:#1da1f2">🐦</div>
+            <div>
+              <h3>Twitter / X</h3>
+              <p>Trending & viral</p>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--muted)">Monitorar o que fãs e mídia postam sobre Madonna no X — hashtags, menções e posts virais.</p>
+          <button class="s-btn" onclick="runSocialSearch('twitter', 'Madonna Twitter trending menções fãs mídia hoje')">🔍 Monitorar Agora</button>
+        </div>
+
+        <div class="social-card">
+          <div class="s-header">
+            <div class="s-icon" style="background:linear-gradient(135deg,#f09433,#bc1888)">📸</div>
+            <div>
+              <h3>Instagram</h3>
+              <p>Posts & stories</p>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--muted)">Posts recentes de Madonna e reações dos fãs no Instagram — viral e engajamento.</p>
+          <button class="s-btn" onclick="runSocialSearch('instagram', 'Madonna Instagram posts stories viral engajamento fãs')">🔍 Monitorar Agora</button>
+        </div>
+
+        <div class="social-card">
+          <div class="s-header">
+            <div class="s-icon" style="background:#000;border:1px solid #69C9D0">🎵</div>
+            <div>
+              <h3>TikTok</h3>
+              <p>Trends & vídeos</p>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--muted)">Vídeos virais e tendências usando músicas ou mencionando Madonna no TikTok.</p>
+          <button class="s-btn" onclick="runSocialSearch('tiktok', 'Madonna TikTok viral trend vídeo 2025 2026')">🔍 Monitorar Agora</button>
+        </div>
+
+        <div class="social-card">
+          <div class="s-header">
+            <div class="s-icon" style="background:#000;border:1px solid #444">🧵</div>
+            <div>
+              <h3>Threads</h3>
+              <p>Conversas & discussões</p>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--muted)">Discussões sobre Madonna no Threads — o que os usuários estão debatendo.</p>
+          <button class="s-btn" onclick="runSocialSearch('threads', 'Madonna Threads discussão fãs 2025 2026')">🔍 Monitorar Agora</button>
+        </div>
+
+        <div class="social-card">
+          <div class="s-header">
+            <div class="s-icon" style="background:#FF0000">▶️</div>
+            <div>
+              <h3>YouTube</h3>
+              <p>Vídeos & clipes</p>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--muted)">Vídeos em alta, clipes, entrevistas e reações sobre Madonna no YouTube.</p>
+          <button class="s-btn" onclick="runSocialSearch('youtube', 'Madonna YouTube vídeo viral clipe entrevista trending')">🔍 Monitorar Agora</button>
+        </div>
+
+        <div class="social-card">
+          <div class="s-header">
+            <div class="s-icon" style="background:#0077B5">💼</div>
+            <div>
+              <h3>Blogs & Portais</h3>
+              <p>Nacional & Internacional</p>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--muted)">Notícias de blogs de fãs, portais de celebridades e veículos especializados em música.</p>
+          <button class="s-btn" onclick="runSocialSearch('blogs', 'Madonna blog notícia portal celebridade 2025 2026')">🔍 Monitorar Agora</button>
+        </div>
+      </div>
+
+      <div id="socialResult"></div>
+    </section>
+
+    <!-- ── IDEIAS ── -->
+    <section class="section" id="section-ideias">
+      <div class="brief-header">
+        <h2 class="section-title" style="margin:0">💡 Gerador de Ideias de Conteúdo</h2>
+        <button class="btn-gold" onclick="generateIdeas()" id="ideasBtn">✨ Gerar Ideias com IA</button>
+      </div>
+
+      <div style="margin-bottom:20px">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Gere ideias personalizadas para o seu perfil baseadas nas tendências atuais sobre Madonna:</p>
+        <div class="search-row">
+          <input type="text" class="search-input" id="ideasContext"
+            placeholder="Ex: perfil de fãs, público jovem, foco em looks, nostalgia anos 80..."
+            style="font-size:13px">
+          <button class="btn-gold" onclick="generateIdeas()" style="white-space:nowrap">💡 Gerar</button>
+        </div>
+      </div>
+
+      <div id="ideasResult">
+        <div class="empty">
+          <div class="crown">💡</div>
+          <h3>Clique em "Gerar Ideias com IA"</h3>
+          <p>A IA vai criar ideias de conteúdo originais baseadas<br>nas tendências atuais sobre Madonna para as redes sociais.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ANÁLISE ── -->
+    <section class="section" id="section-analise">
+      <div class="brief-header">
+        <h2 class="section-title" style="margin:0">📊 Análise de Tendências</h2>
+        <button class="btn-gold" onclick="generateAnalysis()" id="analysisBtn">📊 Analisar Agora</button>
+      </div>
+
+      <div class="alert">
+        📊 A análise cruza dados de múltiplas plataformas para identificar o que está crescendo, o que está em queda e o que o público Madonna está consumindo agora.
+      </div>
+
+      <div id="analysisResult">
+        <div class="empty">
+          <div class="crown">📊</div>
+          <h3>Clique em "Analisar Agora"</h3>
+          <p>A IA vai analisar tendências de múltiplas plataformas<br>e criar um relatório estratégico sobre Madonna.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// ── DATE ──
+const now = new Date();
+document.getElementById('currentDate').textContent = now.toLocaleDateString('pt-BR', {
+  weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+});
+
+// ── NAV ──
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  document.getElementById('nav-' + name).classList.add('active');
+}
+
+// ── API CALL ──
+async function callClaude(prompt, systemPrompt) {
+  const res = await fetch('/api/generate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      prompt,
+      system: systemPrompt || 'Você é um especialista em monitoramento de redes sociais e inteligência de mídia sobre a cantora Madonna. Responda sempre em português brasileiro, de forma clara, detalhada e útil para um social media profissional.'
+    })
+  });
+  const data = await res.json();
+  if (data.error) throw new Error(data.error);
+  return data.result;
+}
+
+// ── SEARCH ──
+async function runSearch() {
+  const query = document.getElementById('searchInput').value.trim();
+  if (!query) return;
+  await executeSearch(query, 'searchResults', 'searchBtn');
+}
+
+function quickSearch(q) {
+  showSection('busca');
+  document.getElementById('searchInput').value = q;
+  runSearch();
+}
+
+async function runCategorySearch(q) {
+  showSection('busca');
+  document.getElementById('searchInput').value = q;
+  await executeSearch(q, 'searchResults', 'searchBtn');
+}
+
+async function runSocialSearch(platform, q) {
+  const container = document.getElementById('socialResult');
+  const platformNames = {
+    twitter: 'Twitter / X', instagram: 'Instagram', tiktok: 'TikTok',
+    threads: 'Threads', youtube: 'YouTube', blogs: 'Blogs & Portais'
+  };
+
+  container.innerHTML = `<div class="loading"><div class="spinner"></div><p>Monitorando ${platformNames[platform] || platform}...</p></div>`;
+
+  const system = `Você é um especialista em monitoramento de mídias sociais sobre Madonna. 
+Ao receber uma consulta sobre uma plataforma específica, forneça:
+1. O que está sendo falado/publicado sobre Madonna nessa plataforma agora
+2. Posts, trends ou vídeos mais relevantes
+3. Sentimento geral (positivo/negativo/neutro) dos fãs
+4. Hashtags e tópicos em alta relacionados
+5. Recomendações para o social media do Império Madonna
+
+Responda em português brasileiro, de forma estruturada e prática.`;
+
+  try {
+    const result = await callClaude(q + '. Forneça informações detalhadas e atualizadas.', system);
+    container.innerHTML = `
+      <div class="result-full">
+        <h3>📱 ${platformNames[platform] || platform} — Monitoramento</h3>
+        <div class="result-content">${formatResponse(result)}</div>
+        <button class="copy-btn" onclick="copyText(this)">📋 Copiar relatório</button>
+      </div>`;
+  } catch(e) {
+    container.innerHTML = `<div class="result-full"><p style="color:var(--muted)">Erro ao buscar dados. Tente novamente.</p></div>`;
+  }
+}
+
+async function executeSearch(query, containerId, btnId) {
+  const container = document.getElementById(containerId);
+  const btn = document.getElementById(btnId);
+
+  if(btn) btn.disabled = true;
+  container.innerHTML = `
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>🔍 Pesquisando nas redes... aguarde.</p>
+    </div>`;
+
+  const system = `Você é um especialista em monitoramento de informações sobre Madonna para um perfil de fã-site profissional chamado "Império Madonna".
+
+Ao pesquisar, sempre inclua:
+- **Notícias internacionais** (Billboard, Rolling Stone, NME, People, TMZ, The Guardian, etc.)
+- **Notícias nacionais** (portais brasileiros, blogs de fãs brasileiros)
+- **Redes sociais**: o que está sendo dito no Twitter/X, Instagram, TikTok, Threads e YouTube
+- **Reações dos fãs** e tendências em alta
+- **Relevância para conteúdo** — o que pode virar post, carrossel, reels ou stories
+
+Formate a resposta de forma clara com seções bem definidas. Use emojis para organizar.
+Responda em português brasileiro.`;
+
+  try {
+    const result = await callClaude(
+      `Pesquise AGORA nas redes sociais, blogs e portais de notícias tudo sobre: "${query}". 
+       Inclua informações nacionais (Brasil) e internacionais. 
+       Busque no Twitter, Instagram, TikTok, YouTube, blogs de celebridades e portais de música.
+       Organize por plataforma/fonte e destaque o que é mais relevante para produção de conteúdo sobre Madonna.`,
+      system
+    );
+
+    container.innerHTML = `
+      <div class="result-full">
+        <h3>🔍 Resultados: "${query}"</h3>
+        <div class="result-content">${formatResponse(result)}</div>
+        <button class="copy-btn" onclick="copyText(this)">📋 Copiar resultado</button>
+      </div>`;
+  } catch(e) {
+    container.innerHTML = `<div class="result-full"><p style="color:var(--muted)">Erro na pesquisa. Tente novamente.</p></div>`;
+  } finally {
+    if(btn) btn.disabled = false;
+  }
+}
+
+// ── DAILY BRIEF ──
+async function generateDailyBrief() {
+  const btn = document.getElementById('briefBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Gerando...';
+
+  const container = document.getElementById('dailyResult');
+  container.innerHTML = `<div class="loading"><div class="spinner"></div><p>Compilando brief de hoje sobre Madonna...</p></div>`;
+
+  const today = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+  const system = `Você é o editor-chefe de inteligência de mídia do "Império Madonna", o maior fansite brasileiro de Madonna.
+Produza briefs diários profissionais, completos e acionáveis para o time de social media.`;
+
+  try {
+    const result = await callClaude(
+      `Produza um BRIEF DIÁRIO COMPLETO sobre Madonna para hoje, ${today}.
+
+Pesquise e inclua OBRIGATORIAMENTE:
+
+📰 NOTÍCIAS DO DIA
+- Principais notícias nacionais e internacionais sobre Madonna nas últimas 24h
+- Fontes: Billboard, Rolling Stone, NME, portais brasileiros
+
+📱 REDES SOCIAIS
+- O que Madonna postou no Instagram/X/Threads
+- Posts virais de fãs ou mídia
+- Hashtags em alta relacionadas a Madonna
+
+🔥 TRENDING
+- Tópicos em alta sobre Madonna hoje
+- O que está sendo mais comentado
+
+🎵 MÚSICA & CHARTS
+- Posição de músicas da Madonna nas paradas
+- Streams notáveis
+
+🌍 BRASIL
+- O que o público brasileiro está falando sobre Madonna hoje
+
+💡 OPORTUNIDADES DE CONTEÚDO
+- 3 ideias de post para aproveitar o que está em alta hoje
+
+Seja específico, detalhado e prático.`,
+      system
+    );
+
+    container.innerHTML = `
+      <div class="result-full">
+        <h3>☀️ Brief do Dia — ${today}</h3>
+        <div class="result-content">${formatResponse(result)}</div>
+        <button class="copy-btn" onclick="copyText(this)">📋 Copiar brief</button>
+      </div>`;
+  } catch(e) {
+    container.innerHTML = `<div class="result-full"><p style="color:var(--muted)">Erro ao gerar brief. Tente novamente.</p></div>`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '✨ Gerar Brief Hoje';
+  }
+}
+
+// ── IDEAS ──
+async function generateIdeas() {
+  const context = document.getElementById('ideasContext').value.trim();
+  const btn = document.getElementById('ideasBtn');
+  btn.disabled = true;
+
+  const container = document.getElementById('ideasResult');
+  container.innerHTML = `<div class="loading"><div class="spinner"></div><p>Criando ideias de conteúdo personalizadas...</p></div>`;
+
+  const system = `Você é um estrategista de conteúdo especializado em fanpages de artistas musicais, com foco em Madonna.
+Crie ideias criativas, originais e com alto potencial de engajamento para Instagram, Threads e Twitter/X.
+Considere formatos: carrossel, reels, stories, post estático, thread, meme, poll.`;
+
+  try {
+    const result = await callClaude(
+      `Pesquise o que está em alta AGORA sobre Madonna e crie 10 ideias criativas de conteúdo para o perfil "Império Madonna" (fansite brasileiro).
+      
+Contexto adicional do social media: ${context || 'perfil de fãs dedicados, foco em notícias, história e atualidades da Madonna'}
+
+Para cada ideia inclua:
+- 📌 Título da ideia
+- 📱 Plataforma ideal (Instagram, Twitter, Threads, TikTok)
+- 🎨 Formato sugerido (carrossel, reels, story, thread, etc.)
+- 📝 Descrição do conteúdo
+- #️⃣ Hashtags sugeridas
+- ⚡ Por que vai engajar
+
+Base as ideias nas tendências ATUAIS e no que está sendo falado sobre Madonna agora.`,
+      system
+    );
+
+    container.innerHTML = `
+      <div class="result-full">
+        <h3>💡 Ideias de Conteúdo — Geradas com IA</h3>
+        <div class="result-content">${formatResponse(result)}</div>
+        <button class="copy-btn" onclick="copyText(this)">📋 Copiar ideias</button>
+      </div>`;
+  } catch(e) {
+    container.innerHTML = `<div class="result-full"><p style="color:var(--muted)">Erro ao gerar ideias. Tente novamente.</p></div>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ── ANALYSIS ──
+async function generateAnalysis() {
+  const btn = document.getElementById('analysisBtn');
+  btn.disabled = true;
+
+  const container = document.getElementById('analysisResult');
+  container.innerHTML = `<div class="loading"><div class="spinner"></div><p>Analisando tendências de múltiplas plataformas...</p></div>`;
+
+  try {
+    const result = await callClaude(
+      `Faça uma ANÁLISE DE TENDÊNCIAS completa sobre Madonna agora.
+
+Pesquise e analise:
+
+📈 TRENDING UP — O que está crescendo
+- Músicas, álbuns, tópicos que estão ganhando tração
+- Por que estão crescendo agora
+
+📉 TRENDING DOWN — O que está perdendo relevância
+- Tópicos que já passaram do pico
+
+🔮 PREVISÕES — O que vai bombar em breve
+- Eventos futuros, aniversários, lançamentos
+- Oportunidades de antecipação de conteúdo
+
+💬 SENTIMENTO DOS FÃS
+- Como o público está se sentindo sobre Madonna agora
+- Temas mais comentados positivamente e negativamente
+
+🌍 COMPARATIVO NACIONAL X INTERNACIONAL
+- Diferenças entre o que o Brasil fala vs. o mundo
+
+🎯 RECOMENDAÇÕES ESTRATÉGICAS para o Império Madonna
+- 5 ações concretas para o próximo mês
+
+Seja analítico, baseado em dados reais e focado em estratégia de conteúdo.`,
+      `Você é um analista de dados e estrategista de mídias sociais especializado na carreira de Madonna.
+Forneça análises profundas, baseadas em dados reais, e recomendações estratégicas acionáveis.
+Responda em português brasileiro.`
+    );
+
+    container.innerHTML = `
+      <div class="result-full">
+        <h3>📊 Análise de Tendências — Madonna</h3>
+        <div class="result-content">${formatResponse(result)}</div>
+        <button class="copy-btn" onclick="copyText(this)">📋 Copiar análise</button>
+      </div>`;
+  } catch(e) {
+    container.innerHTML = `<div class="result-full"><p style="color:var(--muted)">Erro na análise. Tente novamente.</p></div>`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '📊 Analisar Agora';
+  }
+}
+
+// ── HELPERS ──
+function formatResponse(text) {
+  if (!text) return '<p style="color:var(--muted)">Sem resultado.</p>';
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/#{1,3} (.*)/g, '<h4 style="color:var(--gold-light);margin:18px 0 10px;font-size:15px">$1</h4>')
+    .replace(/\n/g, '<br>');
+}
+
+function copyText(btn) {
+  const content = btn.previousElementSibling.innerText;
+  navigator.clipboard.writeText(content).then(() => {
+    btn.textContent = '✅ Copiado!';
+    setTimeout(() => btn.textContent = '📋 Copiar', 2000);
+  });
+}
+</script>
+</body>
+</html>
